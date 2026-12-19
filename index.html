@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare HMS — Hospital Management System</title>
+  <meta name="description" content="Modern, responsive Hospital Management System for managing patients, doctors, appointments, departments, billing, and reports." />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <div class="brand-logo" id="brandLogoIcon" aria-hidden="true"></div>
+          <div class="brand-text">
+            <span class="brand-name">MedCare</span>
+            <span class="brand-sub">Hospital System</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <a href="#dashboard" class="nav-item active" data-route="dashboard">
+            <span class="nav-icon" data-icon="dashboard"></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Management</span>
+          <a href="#patients" class="nav-item" data-route="patients">
+            <span class="nav-icon" data-icon="users"></span>
+            <span class="nav-label">Patients</span>
+            <span class="nav-badge" id="badgePatients">0</span>
+          </a>
+          <a href="#doctors" class="nav-item" data-route="doctors">
+            <span class="nav-icon" data-icon="stethoscope"></span>
+            <span class="nav-label">Doctors</span>
+            <span class="nav-badge" id="badgeDoctors">0</span>
+          </a>
+          <a href="#appointments" class="nav-item" data-route="appointments">
+            <span class="nav-icon" data-icon="calendar"></span>
+            <span class="nav-label">Appointments</span>
+            <span class="nav-badge accent" id="badgeAppointments">0</span>
+          </a>
+          <a href="#departments" class="nav-item" data-route="departments">
+            <span class="nav-icon" data-icon="building"></span>
+            <span class="nav-label">Departments</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Finance & Analytics</span>
+          <a href="#billing" class="nav-item" data-route="billing">
+            <span class="nav-icon" data-icon="creditCard"></span>
+            <span class="nav-label">Billing</span>
+            <span class="nav-badge warning" id="badgeBilling">0</span>
+          </a>
+          <a href="#reports" class="nav-item" data-route="reports">
+            <span class="nav-icon" data-icon="barChart"></span>
+            <span class="nav-label">Reports</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-promo">
+          <div class="promo-icon" data-icon="bed"></div>
+          <div class="promo-content">
+            <div class="promo-title">Bed Occupancy</div>
+            <div class="promo-sub" id="sidebarBedSummary">0 / 0 beds available</div>
+            <div class="mini-progress">
+              <div class="mini-progress-bar" id="sidebarBedBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-reset-btn" id="resetDemoBtn" title="Restore initial sample dataset">
+          <span data-icon="refresh"></span>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation"></button>
+          <button type="button" class="icon-btn desktop-collapse-btn" id="desktopCollapseBtn" aria-label="Toggle sidebar"></button>
+          <div class="page-heading">
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Hospital overview and key metrics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Search -->
+          <div class="global-search" id="globalSearchContainer">
+            <span class="search-icon" data-icon="search"></span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Search patients, doctors, bills..."
+              autocomplete="off"
+              aria-label="Global search"
+            />
+            <kbd class="search-kbd">/</kbd>
+            <div class="global-search-results" id="globalSearchResults" hidden></div>
+          </div>
+
+          <!-- Quick Add Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" class="btn btn-primary btn-sm quick-add-btn" id="quickAddBtn">
+              <span data-icon="plus"></span>
+              <span class="hide-sm">Quick Add</span>
+            </button>
+            <div class="dropdown-menu" id="quickAddMenu" hidden>
+              <div class="dropdown-label">Create New Record</div>
+              <button type="button" class="dropdown-item" data-quick-action="patient">
+                <span data-icon="userPlus"></span> Add New Patient
+              </button>
+              <button type="button" class="dropdown-item" data-quick-action="doctor">
+                <span data-icon="stethoscope"></span> Add New Doctor
+              </button>
+              <button type="button" class="dropdown-item" data-quick-action="appointment">
+                <span data-icon="calendarPlus"></span> Book Appointment
+              </button>
+              <button type="button" class="dropdown-item" data-quick-action="bill">
+                <span data-icon="receipt"></span> Create Patient Bill
+              </button>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn notif-btn" id="notifBtn" aria-label="Notifications">
+              <span data-icon="bell"></span>
+              <span class="notif-dot" id="notifDot" hidden></span>
+            </button>
+            <div class="dropdown-menu dropdown-notif" id="notifMenu" hidden>
+              <div class="dropdown-header">
+                <span>Hospital Alerts</span>
+                <button type="button" class="link-btn" id="clearNotifBtn">Mark read</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <!-- Admin Profile -->
+          <div class="topbar-profile" id="topbarProfile">
+            <div class="profile-avatar">AD</div>
+            <div class="profile-meta hide-md">
+              <span class="profile-name">Dr. Sarah Admin</span>
+              <span class="profile-role" id="liveDateText">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <!-- Rendered dynamically by JS views -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-overlay" id="modalOverlay" hidden aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Modal Title</h2>
+          <p class="modal-subtitle" id="modalSubtitle" hidden></p>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" id="modalCloseBtn" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter" hidden></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div class="modal-overlay confirm-overlay" id="confirmOverlay" hidden aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-body confirm-body">
+        <div class="confirm-icon" id="confirmIcon"></div>
+        <h3 class="confirm-title" id="confirmTitle">Confirm Action</h3>
+        <p class="confirm-message" id="confirmMessage">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Chart Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <!-- Scripts loaded in order for full file:// and HTTP compatibility -->
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/patients.js"></script>
+  <script src="js/views/doctors.js"></script>
+  <script src="js/views/appointments.js"></script>
+  <script src="js/views/departments.js"></script>
+  <script src="js/views/billing.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
